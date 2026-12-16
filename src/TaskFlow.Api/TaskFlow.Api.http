@@ -1,0 +1,21 @@
+@host = http://localhost:5080
+
+GET {{host}}/health
+
+###
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{ "title": "Ship portfolio project", "priority": "High", "dueDate": "2026-12-20" }
+
+###
+GET {{host}}/api/tasks?status=Todo&sort=dueDate&page=1&pageSize=10
+
+###
+PATCH {{host}}/api/tasks/1/status
+Content-Type: application/json
+
+{ "status": "Done" }
+
+###
+GET {{host}}/api/tasks/stats
